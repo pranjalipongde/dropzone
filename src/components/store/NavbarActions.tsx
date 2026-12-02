@@ -7,10 +7,12 @@ import {
   ShoppingBag,
   Package,
   UserRound,
+  Heart,
   LayoutDashboard,
   LogOut,
 } from "lucide-react";
 import { useCartStore, selectTotalItems } from "@/store/cart";
+import { useWishlistStore } from "@/store/wishlist";
 
 interface NavbarActionsProps {
   user: { name?: string | null; email?: string | null; role?: string } | null;
@@ -19,6 +21,7 @@ interface NavbarActionsProps {
 export default function NavbarActions({ user }: NavbarActionsProps) {
   // Selector: this component re-renders only when the total count changes
   const cartCount = useCartStore(selectTotalItems);
+  const wishlistCount = useWishlistStore((s) => s.items.length);
 
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -51,6 +54,20 @@ export default function NavbarActions({ user }: NavbarActionsProps) {
         {cartCount > 0 && (
           <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-accent text-neutral-950 text-[11px] font-bold flex items-center justify-center">
             {cartCount > 99 ? "99+" : cartCount}
+          </span>
+        )}
+      </Link>
+
+      {/* ── Wishlist ── */}
+      <Link
+        href="/wishlist"
+        aria-label={`Wishlist, ${wishlistCount} items`}
+        className="relative p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+      >
+        <Heart size={22} />
+        {wishlistCount > 0 && (
+          <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-neutral-900 text-neutral-50 dark:bg-neutral-100 dark:text-neutral-900 text-[11px] font-bold flex items-center justify-center">
+            {wishlistCount > 99 ? "99+" : wishlistCount}
           </span>
         )}
       </Link>
